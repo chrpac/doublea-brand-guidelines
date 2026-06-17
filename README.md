@@ -28,15 +28,30 @@ doublea-brand-guidelines/
 
 ## Install (Claude Code)
 
+### Quickest — `npx skills`
+
+The repo has a `SKILL.md` at its root, so the [`skills`](https://github.com/vercel-labs/skills)
+CLI can install it from GitHub directly (repo must be public):
+
+```bash
+# Into the current project (recommended)
+npx skills add chrpac/doublea-brand-guidelines
+
+# Preview without installing
+npx skills add chrpac/doublea-brand-guidelines --list
+```
+
+### Manual — git clone
+
 Clone into your skills directory:
 
 ```bash
 # Personal (available in all your sessions)
-git clone git@github.com:YOUR_ORG/doublea-brand-guidelines.git \
+git clone https://github.com/chrpac/doublea-brand-guidelines.git \
   ~/.claude/skills/doublea-brand-guidelines
 
 # OR per-project & shared with the team via the project repo
-git clone git@github.com:YOUR_ORG/doublea-brand-guidelines.git \
+git clone https://github.com/chrpac/doublea-brand-guidelines.git \
   .claude/skills/doublea-brand-guidelines
 ```
 
