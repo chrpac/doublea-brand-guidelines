@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double A — Example On-Brand Page</title>
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  .container { max-width: var(--container-max); margin: 0 auto; padding-inline: var(--container-pad); }
+
+  /* top-left Core Signature corner flourish */
+  .da-corner { position: relative; overflow: hidden; }
+  .da-corner::before {
+    content:""; position:absolute; top:0; left:0; width:170px; height:130px; pointer-events:none;
+    background:
+      linear-gradient(135deg, var(--da-cyan) 0 38%, transparent 38%),
+      linear-gradient(122deg, var(--da-blue) 0 60%, transparent 60%);
+  }
+
+  .navbar { display:flex; align-items:center; justify-content:space-between; gap:var(--space-8);
+            max-width:var(--container-max); margin:0 auto; padding:var(--space-4) var(--container-pad); position:relative; z-index:2; }
+  .nav-links { display:flex; gap:var(--space-6); flex-wrap:wrap; }
+  .nav-links a { color:var(--color-text); text-decoration:none; font-weight:var(--weight-medium); }
+  .nav-links a:hover { color:var(--color-primary); }
+
+  .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.5rem;
+         font:var(--weight-semibold) var(--text-base)/1 var(--font-sans);
+         border-radius:var(--radius-md); border:1px solid transparent; cursor:pointer; text-decoration:none;
+         transition:background .15s,border-color .15s,color .15s; }
+  .btn-primary { background:var(--color-primary); color:var(--color-on-primary); }
+  .btn-primary:hover { background:var(--color-primary-hover); }
+  .btn-secondary { background:transparent; color:var(--color-primary); border-color:var(--color-primary); }
+  .btn-secondary:hover { background:var(--da-blue-soft); }
+
+  /* hero echoing the real site: BETTER PAPER (icon) BETTER WORLD */
+  .hero { text-align:center; padding:var(--space-24) var(--container-pad) var(--space-16); }
+  .overline { color:var(--color-primary); font-weight:var(--weight-semibold); font-size:var(--text-sm);
+              letter-spacing:.1em; text-transform:uppercase; margin:0 0 var(--space-4); }
+  .hero h1 { font-family:var(--font-display); font-weight:var(--weight-extrabold);
+             font-size:clamp(2rem,5vw,var(--text-4xl)); line-height:var(--leading-tight);
+             color:var(--color-text); margin:0 auto var(--space-4); letter-spacing:.02em; }
+  .hero h1 .accent { color:var(--color-primary); }
+  .hero .lead { font-size:var(--text-lg); color:var(--color-text-muted); max-width:52ch; margin:0 auto var(--space-8); }
+  .cta-row { display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap; }
+  .mark-badge { width:120px; height:120px; margin:0 auto var(--space-8); display:block; filter:drop-shadow(var(--shadow-md)); }
+
+  .section { padding:var(--space-24) 0; }
+  .section.alt { background:var(--color-bg-subtle); }
+  .section h2 { font-size:var(--text-2xl); color:var(--color-text); text-align:center; margin:0 0 var(--space-3); }
+  .section .sub { text-align:center; color:var(--color-text-muted); margin:0 0 var(--space-12); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--space-6); }
+
+  .card { background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-lg);
+          box-shadow:var(--shadow-sm); padding:var(--space-6); transition:box-shadow .2s,transform .2s; }
+  .card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+  .card .badge { display:inline-block; font-size:var(--text-xs); font-weight:var(--weight-semibold);
+                 padding:.25rem .6rem; border-radius:var(--radius-pill); background:var(--da-blue-soft); color:var(--color-primary); margin-bottom:var(--space-3); }
+  .card h3 { margin:0 0 var(--space-2); font-size:var(--text-xl); }
+  .card p { margin:0; color:var(--color-text-muted); }
+
+  /* blue feature band using the motif */
+  .band { position:relative; background:var(--da-blue); color:var(--color-text-on-dark);
+          padding:var(--space-24) var(--container-pad); text-align:center; overflow:hidden; }
+  .band svg.motif { position:absolute; inset:0; width:100%; height:100%; }
+  .band .inner { position:relative; z-index:1; }
+  .band h2 { color:#fff; font-size:var(--text-2xl); margin:0 0 var(--space-4); }
+  .band p { color:rgba(255,255,255,.9); max-width:48ch; margin:0 auto var(--space-8); }
+  .band .btn-primary { background:#fff; color:var(--da-blue); }
+  .band .btn-primary:hover { background:var(--da-blue-soft); }
+
+  .footer { background:var(--da-ink); color:var(--color-text-on-dark); padding:var(--space-16) var(--container-pad); }
+  .footer .container { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-6); }
+  .footer a { color:rgba(255,255,255,.75); text-decoration:none; }
+  .footer a:hover { color:#fff; }
+</style>
+</head>
+<body>
+
+<div class="da-corner">
+  <header>
+    <div class="navbar">
+      <a href="/" aria-label="Double A home"><img src="logo-primary.svg" alt="Double A" width="150" height="38"></a>
+      <nav class="nav-links">
+        <a href="#">Products</a><a href="#">Services</a><a href="#">News &amp; Blog</a><a href="#">About Double A</a><a href="#">Contact</a>
+      </nav>
+      <a href="#" class="btn btn-primary">Contact</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="overline">Active Attitude</p>
+    <img class="mark-badge" src="logo-mark.svg" alt="Double A">
+    <h1>Better <span class="accent">Paper</span>, Better <span class="accent">World</span></h1>
+    <p class="lead">An example page using the official Double A tokens: brand blue as a confident accent on clean white space, the cyan Core Signature corner, and Poppins / Prompt type.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Explore products</a>
+      <a href="#" class="btn btn-secondary">Our story</a>
+    </div>
+  </section>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>Why Double A</h2>
+    <p class="sub">Premium quality, recognized worldwide</p>
+    <div class="grid">
+      <div class="card"><span class="badge">Quality</span><h3>Smoother, thicker</h3><p>Secondary copy uses slate text on white — clean and easy to read.</p></div>
+      <div class="card"><span class="badge">Consistent</span><h3>Reliable whiteness</h3><p>Cards share soft shadows, rounded corners and a thin border per the tokens.</p></div>
+      <div class="card"><span class="badge">Trusted</span><h3>Global premium brand</h3><p>Every team's page looks like one brand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <svg class="motif" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,0 620,0 420,400 0,400" fill="#0046E0"/>
+    <polygon points="430,0 660,0 520,400 330,400" fill="#00E5F9" opacity="0.9"/>
+    <polygon points="300,400 520,400 410,400" fill="#467DFA"/>
+  </svg>
+  <div class="inner">
+    <h2>Better Paper, Better World</h2>
+    <p>Blue feature band with the Core Signature triangle motif and a white logo treatment — the brand's signature look for heroes and CTAs.</p>
+    <a href="#" class="btn btn-primary">Learn more</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <img src="logo-white.svg" alt="Double A" width="130" height="33">
+    <nav style="display:flex; gap:var(--space-6); flex-wrap:wrap;">
+      <a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

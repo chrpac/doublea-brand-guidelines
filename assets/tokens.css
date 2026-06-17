@@ -1,0 +1,107 @@
+/* ============================================================
+   Double A — Brand Design Tokens
+   Source: Double A Brand Visual Identity Design Guidelines 2023 (official).
+   Single source of truth for color, type, spacing, radius, shadow.
+   Use these variables everywhere — never hardcode a value not defined here.
+   ============================================================ */
+
+:root {
+  /* ---------- BRAND COLORS (digital / "FOR ONLINE" RGB values) ---------- */
+  /* Primary brand blue — PANTONE 2388C. The signature color. */
+  --da-blue:           #004DF4;   /* R0  G77  B244  | print: C100 M75 Y0 K0 */
+  /* Secondary cyan — PANTONE 2199C. Bright accent, used in the triangle motif. */
+  --da-cyan:           #00E5F9;   /* R0  G229 B249  | print: C80 M0 Y10 K0 */
+  /* Tertiary light blue — PANTONE 2727C. Supporting tone in graphics. */
+  --da-blue-light:     #467DFA;   /* R70 G125 B250  | print: C77 M0 Y50 K0 */
+
+  /* Darker blue for hover/pressed states of blue elements (a shade of the primary). */
+  --da-blue-hover:     #003BD1;
+  /* Soft blue tint (~10% of brand blue) for subtle backgrounds, badges, hover fills. */
+  --da-blue-soft:      #E5EDFE;
+  --da-blue-soft-2:    #CCDBFD;   /* ~20% tint */
+
+  /* Brand-blue tint ladder (from the guideline's 90%→10% scale) if you need steps. */
+  --da-blue-90: #1A5FF5; --da-blue-80: #3371F6; --da-blue-70: #4D82F7;
+  --da-blue-60: #6694F8; --da-blue-50: #80A6FA; --da-blue-40: #99B8FB;
+  --da-blue-30: #B2C9FC; --da-blue-20: #CCDBFD; --da-blue-10: #E5EDFE;
+
+  /* ---------- ACCENT COLORS (Advertising / lifestyle only — NOT for corporate UI) ----------
+     Use sparingly on campaign/promotional content for "variety, colorful, eye-catching".
+     Keep corporate/brand pages on the blues above. */
+  --da-accent-indigo:  #4B53F2;   /* PANTONE 2726C */
+  --da-accent-pink:    #FF6BFF;   /* PANTONE 224C  */
+  --da-accent-orange:  #FF8533;   /* PANTONE 1495C */
+  --da-accent-yellow:  #F2F250;   /* PANTONE 3945C */
+  --da-accent-mint:    #88F2CB;   /* PANTONE 3242C */
+
+  /* ---------- NEUTRALS ---------- */
+  --da-ink:            #1A1A1A;   /* primary text */
+  --da-charcoal:       #333333;   /* secondary headings */
+  --da-slate:          #5B6472;   /* muted body text, labels */
+  --da-line:           #E3E7EF;   /* borders, dividers */
+  --da-cloud:          #F4F7FC;   /* subtle blue-tinted section background */
+  --da-white:          #FFFFFF;
+
+  /* ---------- SEMANTIC (use these in components, not raw colors above) ---------- */
+  --color-bg:              var(--da-white);
+  --color-bg-subtle:       var(--da-cloud);
+  --color-text:            var(--da-ink);
+  --color-text-muted:      var(--da-slate);
+  --color-text-on-dark:    var(--da-white);
+  --color-border:          var(--da-line);
+
+  --color-primary:         var(--da-blue);
+  --color-primary-hover:   var(--da-blue-hover);
+  --color-on-primary:      var(--da-white);
+  --color-accent:          var(--da-cyan);     /* the cyan "spark" used for emphasis */
+
+  /* Feedback */
+  --color-success:         #1E9E5A;
+  --color-warning:         #E08600;
+  --color-error:           #E23B3B;
+  --color-info:            var(--da-blue);
+
+  /* ---------- TYPOGRAPHY ----------
+     Official brand typefaces: Poppins (English) + Prompt (Thai). Both are free on
+     Google Fonts. Prompt comes first so Thai glyphs render in the Thai brand face,
+     Poppins handles Latin. */
+  --font-sans: "Prompt", "Poppins", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", "Prompt", sans-serif; /* big Latin headlines */
+
+  /* Type scale (1.250 major third) */
+  --text-xs:   0.75rem;   --text-sm:   0.875rem;  --text-base: 1rem;
+  --text-lg:   1.25rem;   --text-xl:   1.5rem;    --text-2xl:  2rem;
+  --text-3xl:  2.5rem;    --text-4xl:  3.25rem;
+
+  --weight-light:   300;  --weight-regular: 400;  --weight-medium:  500;
+  --weight-semibold:600;  --weight-bold:    700;  --weight-extrabold:800;
+
+  --leading-tight:  1.2;
+  --leading-normal: 1.6;  /* Thai reads better with more line-height */
+
+  /* ---------- SPACING (8px base) ---------- */
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;    --space-6: 1.5rem;  --space-8: 2rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-24: 6rem;
+
+  /* ---------- RADIUS ---------- */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-pill: 999px;
+
+  /* ---------- SHADOWS (soft, premium) ---------- */
+  --shadow-sm: 0 1px 2px rgba(0,77,244,0.06);
+  --shadow-md: 0 6px 20px rgba(0,77,244,0.10);
+  --shadow-lg: 0 14px 36px rgba(0,77,244,0.16);
+
+  /* ---------- LAYOUT ---------- */
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 4vw, 3rem);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-bg);
+}

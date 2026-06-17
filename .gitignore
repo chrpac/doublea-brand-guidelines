@@ -1,0 +1,15 @@
+# Packaged skill artifact (build it from source when needed)
+*.skill
+
+# Skill-creator eval/test output
+*-workspace/
+evals/results/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# CLAUDE.md
+CLAUDE.md
