@@ -1,7 +1,7 @@
 ---
 name: doublea-brand-guidelines
 metadata:
-  version: "2.1"
+  version: "2.2"
 description: Official Double A (Advance Agro) brand design system for building on-brand websites, web apps, landing pages, dashboards, and UI components. Based on the Double A Brand Visual Identity Design Guidelines 2023. Use this skill whenever you are designing or coding ANY user-facing web interface, page, or component for Double A — even when the request just says "build a website / landing page / dashboard / form / UI" without naming the brand explicitly. It supplies the approved blue color palette, logos, typography (Poppins / Prompt), the Core Signature graphic motif, and component patterns so everything everyone in the company ships looks consistent. Trigger it for new builds, redesigns, restyling existing pages, or any time someone asks "make this look like Double A / make this on-brand / apply our branding."
 ---
 
@@ -22,7 +22,8 @@ and apply them.
 - **Type:** Poppins (English) + Prompt (Thai). Both free on Google Fonts.
 - **Signature look:** the "Core Signature 1" motif — two lines crossing at fixed angles,
   cutting a surface into cyan, light-blue, brand-blue and white fields — used on header
-  bars and banners.
+  bars and banners. Full-bleed blue surfaces (sign-in panel, covers) use **Core
+  Signature 2** instead: translucent cyan shards in a pinwheel around a calm centre.
 - **Personality:** Active Attitude — premium, beyond paper; Younger, Active, Modern.
   Clean, minimal, lots of white space (like a fresh sheet of paper).
 
@@ -44,9 +45,10 @@ Follow these every time you build or restyle a Double A web interface:
    `.da-signature` CSS and its header-bar / banner recipes are in `references/graphics.md`.
    Never redraw the motif freehand — its angles are fixed.
 5. **Build components from the patterns** in `references/components.md`. For a single
-   component, read just its section there. Open `assets/example-dashboard.html` when you
-   are building a whole dashboard, or want a working chart, table or sidebar to copy —
-   it is split by `── SECTION ──` comments, so read only the part you need.
+   component, read just its section there. Open an example when you are building that
+   whole page type, or want a working piece to copy: `assets/example-dashboard.html`
+   (charts, table, sidebar) or `assets/example-login.html` (sign-in form). Both are split
+   by `── SECTION ──` comments, so read only the part you need.
 6. **Sanity-check against the rules below** before finishing.
 
 User content/layout/product requirements always win on *what* the page says; this skill
@@ -81,6 +83,9 @@ Loaded on demand so this file stays short:
   with icon buttons, KPI cards with sparklines, line/area chart, donut, bars, progress
   meters, activity timeline, sortable table, and load/hover motion. Use it as the model
   for internal tools.
+- `assets/example-login.html` — a minimal sign-in page: Core Signature 2 brand panel
+  with the white logo, and the app name and one line in the calm centre; a white card with username, password and
+  one button, plus validation, loading and error states. Card-only on mobile.
 
 ## Core brand rules (the short version)
 

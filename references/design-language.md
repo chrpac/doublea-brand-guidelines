@@ -59,6 +59,25 @@ Rules:
 Ready-to-use CSS (`.da-signature`) and the header-bar and banner recipes are in
 `references/graphics.md`.
 
+## Core Signature 2 — the pinwheel
+
+The guideline's second signature graphic: translucent shards arranged like a pinwheel
+around a calm, empty centre on a full brand-blue surface. Each shard glows cyan at one
+corner and fades into the blue at the other. Unlike Core Signature 1 it uses soft
+gradients, and it fills a whole surface instead of cutting it into fields. The
+guideline's PowerPoint cover and divider pages are built on it, with the title placed in
+the calm centre.
+
+Use it for surfaces that are entirely blue and carry little text: a sign-in brand panel,
+a cover or divider section, a full-height hero. Text sits only in the calm centre. The
+artwork (portrait and landscape) and its rules are in `references/graphics.md` → Core
+Signature 2.
+
+| Use | Graphic |
+|-----|---------|
+| Header bar, banner on white, content-page header | Core Signature 1 |
+| Full-bleed blue panel, cover, divider, sign-in brand panel | Core Signature 2 |
+
 ## Layout principles
 
 - **Generous white space.** White (or cloud `#F4F7FC`) dominates; blue is the accent.

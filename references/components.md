@@ -8,8 +8,10 @@ For full-page skeletons (landing pages, dashboard app shell) see
 dividers, chart colors) see `references/graphics.md`.
 
 Working versions of the dashboard pieces (icons, KPI cards, segmented control, chips,
-meters, timeline, table) are in `assets/example-dashboard.html`; its CSS and markup are
-split by `── SECTION ──` comments so you can read just the part you need.
+meters, timeline, table) are in `assets/example-dashboard.html`, and of the form pieces
+(validation, password reveal, loading button, form-level alert) in
+`assets/example-login.html`. Both split their CSS and markup by `── SECTION ──`
+comments so you can read just the part you need.
 
 ## Contents
 - [Icons & icon buttons](#icons--icon-buttons)
@@ -145,18 +147,58 @@ is `is-good` with a down arrow.
 
 ## Form inputs
 
+```html
+<div class="field">
+  <label for="email">Email</label>
+  <div class="control">
+    <svg class="icon"><use href="#i-mail"/></svg>
+    <input class="input" id="email" type="email" autocomplete="username" aria-describedby="email-error">
+  </div>
+  <p class="error" id="email-error"><svg class="icon"><use href="#i-alert"/></svg><span>Enter your email address.</span></p>
+</div>
+```
 ```css
 .field { display:grid; gap:var(--space-2); }
 .field label { font-size:var(--text-sm); font-weight:var(--weight-medium); color:var(--color-text); }
-.input { padding:.7rem 1rem; font:var(--text-base) var(--font-sans); color:var(--color-text);
+.input { width:100%; padding:.75rem 1rem; font:var(--text-base) var(--font-sans); color:var(--color-text);
   background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-md);
   transition:border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.input:hover { border-color:var(--da-blue-30); }
 .input:focus { outline:none; border-color:var(--color-primary); box-shadow:0 0 0 3px var(--da-blue-soft); }
 .input[aria-invalid="true"] { border-color:var(--color-error); }
+.input[aria-invalid="true"]:focus { box-shadow:0 0 0 3px var(--color-error-soft); }
 .help { font-size:var(--text-sm); color:var(--color-text-muted); }
-.error{ font-size:var(--text-sm); color:var(--color-error); }
+
+/* leading icon inside the field; turns blue while the field has focus */
+.control { position:relative; }
+.control > .icon { position:absolute; left:.9rem; top:50%; translate:0 -50%; color:var(--color-text-muted); pointer-events:none; }
+.control:focus-within > .icon { color:var(--color-primary); }
+.control > .icon ~ .input { padding-left:2.75rem; }
+/* trailing icon button, e.g. show/hide password */
+.control .icon-btn { position:absolute; right:.35rem; top:50%; translate:0 -50%; }
+.control:has(.icon-btn) .input { padding-right:3rem; }
+
+/* inline error: shown only when the field is invalid; message in ink, icon in red */
+.error { display:none; align-items:center; gap:.35rem; margin:0; font-size:var(--text-sm); color:var(--color-text); }
+.error .icon { width:1rem; height:1rem; color:var(--color-error); }
+.field:has([aria-invalid="true"]) .error { display:flex; }
+
+.check { display:flex; align-items:center; gap:var(--space-2); font-size:var(--text-sm); cursor:pointer; }
+.check input { width:1.1rem; height:1.1rem; margin:0; accent-color:var(--color-primary); }
 ```
-Always keep a visible blue focus ring for accessibility.
+- Always keep a visible blue focus ring.
+- Every input has a visible `<label>` — never use the placeholder as the label.
+- Validate on blur and on submit, not on every keystroke; once a field is invalid,
+  re-check it as the user types so the error clears as soon as it's fixed. On submit,
+  move focus to the first invalid field.
+- Errors about the whole form (wrong credentials, locked account) go in a `.alert-error`
+  with `role="alert"` above the fields.
+- Submit buttons show a loading state: set `aria-busy="true"`, swap the label to
+  "Signing in…", and show a spinner.
+- Password fields get a show/hide `.icon-btn` that swaps `type`, its icon, and its
+  `aria-label`.
+- Set `autocomplete` (`username`, `current-password`, `new-password`, `email`) so
+  password managers work.
 
 ## Navbar (top navigation)
 

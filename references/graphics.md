@@ -5,7 +5,8 @@ components. Built on the three brand blues. See `references/design-language.md` 
 "Core Signature 1" concept; this file is the practical toolbox. All use the tokens.
 
 ## Contents
-- [Core Signature motif — toolbox](#core-signature-motif--toolbox)
+- [Core Signature 1 — toolbox](#core-signature-1--toolbox)
+- [Core Signature 2 — pinwheel](#core-signature-2--pinwheel)
 - [Section dividers](#section-dividers)
 - [Decorative watermark / backdrop](#decorative-watermark--backdrop)
 - [Data visualization palette](#data-visualization-palette)
@@ -13,7 +14,7 @@ components. Built on the three brand blues. See `references/design-language.md` 
 - [Imagery & photo treatment](#imagery--photo-treatment)
 - [Do / Don't](#do--dont)
 
-## Core Signature motif — toolbox
+## Core Signature 1 — toolbox
 
 Two lines (70° and 30°) crossing at 60% of the height; cyan on top, light blue below,
 brand blue on one side, open on the other. The concept and rules are in
@@ -106,6 +107,101 @@ angles.
 
 Use one Core Signature per surface.
 
+## Core Signature 2 — pinwheel
+
+A full-bleed brand-blue surface with translucent shards arranged like a pinwheel around a
+calm, empty centre. Each shard is brightest (cyan) at one corner and fades into the blue
+at the other. The guideline uses it for PowerPoint covers and divider pages; on the web,
+use it where a whole surface is blue and carries little text — a sign-in brand panel, a
+cover or divider section, a full-height hero. Concept and rules:
+`references/design-language.md` → Core Signature 2.
+
+There are two artworks, redrawn from the guideline's examples. Pick the one closer to the
+surface's shape; `slice` crops instead of stretching, so the shard angles survive.
+
+**Portrait** (taller than wide, or about square — e.g. a sign-in panel). Calm centre at
+about **58% across, 60% down**:
+```html
+<svg class="da-signature-2" viewBox="0 0 1117 1615" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="cs2p" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--da-cyan);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--da-blue-light);stop-opacity:0"/></linearGradient>
+    <linearGradient id="cs2p-1" href="#cs2p" x1="240" y1="470" x2="560" y2="-40"/>
+    <linearGradient id="cs2p-2" href="#cs2p" x1="10" y1="640" x2="700" y2="330"/>
+    <linearGradient id="cs2p-3" href="#cs2p" x1="460" y1="270" x2="980" y2="200"/>
+    <linearGradient id="cs2p-4" href="#cs2p" x1="780" y1="160" x2="1117" y2="260"/>
+    <linearGradient id="cs2p-5" href="#cs2p" x1="10" y1="960" x2="320" y2="800"/>
+    <linearGradient id="cs2p-6" href="#cs2p" x1="90" y1="1210" x2="300" y2="1020"/>
+    <linearGradient id="cs2p-7" href="#cs2p" x1="240" y1="1420" x2="330" y2="1270"/>
+    <linearGradient id="cs2p-8" href="#cs2p" x1="470" y1="1510" x2="560" y2="1380"/>
+    <linearGradient id="cs2p-9" href="#cs2p" x1="740" y1="1460" x2="750" y2="1330"/>
+    <linearGradient id="cs2p-10" href="#cs2p" x1="1095" y1="1460" x2="930" y2="1400"/>
+    <linearGradient id="cs2p-11" href="#cs2p" x1="1100" y1="1100" x2="1040" y2="1180"/>
+  </defs>
+  <polygon fill="url(#cs2p-1)" opacity="0.75" points="210,0 222,508 838,592 920,280 760,0"/>
+  <polygon fill="url(#cs2p-2)" opacity="0.8" points="0,338 640,230 780,652 28,773 0,705"/>
+  <polygon fill="url(#cs2p-3)" points="432,260 540,0 900,0 1030,480 957,588"/>
+  <polygon fill="url(#cs2p-4)" opacity="0.95" points="766,140 920,0 1117,0 1117,660 1105,660"/>
+  <polygon fill="url(#cs2p-5)" opacity="0.8" points="0,770 300,790 345,838 13,972 0,960"/>
+  <polygon fill="url(#cs2p-6)" opacity="0.9" points="0,1000 150,980 340,1040 107,1218 0,1162"/>
+  <polygon fill="url(#cs2p-7)" opacity="0.7" points="143,1404 300,1427 395,1265 250,1265"/>
+  <polygon fill="url(#cs2p-8)" opacity="0.6" points="418,1518 540,1497 572,1360 450,1420"/>
+  <polygon fill="url(#cs2p-9)" opacity="0.5" points="697,1475 785,1427 775,1320 700,1340"/>
+  <polygon fill="url(#cs2p-10)" opacity="0.95" points="925,1563 1098,1460 1005,1245 930,1265"/>
+  <polygon fill="url(#cs2p-11)" opacity="0.5" points="1040,1170 1095,1082 1117,1095 1117,1220"/>
+</svg>
+```
+
+**Landscape** (wider than tall — covers, heroes, banners). Calm centre at about **60%
+across, 72% down** at 16:9. For banners wider than about 2:1, switch to
+`preserveAspectRatio="xMidYMax slice"`; the calm centre then sits about 60% across,
+60% down:
+```html
+<svg class="da-signature-2" viewBox="0 0 1244 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="cs2l" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--da-cyan);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--da-blue-light);stop-opacity:0"/></linearGradient>
+    <linearGradient id="cs2l-1" href="#cs2l" x1="430" y1="420" x2="680" y2="20"/>
+    <linearGradient id="cs2l-2" href="#cs2l" x1="250" y1="600" x2="760" y2="300"/>
+    <linearGradient id="cs2l-3" href="#cs2l" x1="590" y1="260" x2="990" y2="150"/>
+    <linearGradient id="cs2l-4" href="#cs2l" x1="820" y1="180" x2="1200" y2="150"/>
+    <linearGradient id="cs2l-5" href="#cs2l" x1="1120" y1="200" x2="1244" y2="600"/>
+    <linearGradient id="cs2l-6" href="#cs2l" x1="240" y1="760" x2="470" y2="560"/>
+    <linearGradient id="cs2l-7" href="#cs2l" x1="310" y1="940" x2="470" y2="770"/>
+    <linearGradient id="cs2l-8" href="#cs2l" x1="1230" y1="560" x2="1150" y2="760"/>
+    <linearGradient id="cs2l-9" href="#cs2l" x1="1240" y1="740" x2="1080" y2="920"/>
+    <linearGradient id="cs2l-10" href="#cs2l" x1="1230" y1="955" x2="1030" y2="880"/>
+  </defs>
+  <polygon fill="url(#cs2l-1)" opacity="0.75" points="400,40 410,433 856,493 905,300 800,0 400,0"/>
+  <polygon fill="url(#cs2l-2)" opacity="0.8" points="152,326 700,236 812,537 268,626"/>
+  <polygon fill="url(#cs2l-3)" points="562,253 668,0 1010,0 990,440 942,491"/>
+  <polygon fill="url(#cs2l-4)" opacity="0.95" points="805,165 985,0 1244,0 1244,420 1050,543"/>
+  <polygon fill="url(#cs2l-5)" opacity="0.9" points="1106,183 1244,153 1244,640 1132,633"/>
+  <polygon fill="url(#cs2l-6)" opacity="0.85" points="90,608 330,520 505,672 258,770"/>
+  <polygon fill="url(#cs2l-7)" opacity="0.8" points="162,862 330,750 500,810 326,948"/>
+  <polygon fill="url(#cs2l-8)" opacity="0.7" points="1113,725 1244,533 1244,840"/>
+  <polygon fill="url(#cs2l-9)" opacity="0.7" points="1058,752 1244,712 1244,960 1070,960"/>
+  <polygon fill="url(#cs2l-10)" opacity="0.9" points="1005,895 1043,850 1244,960 1020,960"/>
+</svg>
+```
+
+```css
+.cs2-surface { position:relative; overflow:hidden; background:var(--da-blue); color:var(--color-text-on-dark); }
+.da-signature-2 { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.cs2-surface > :not(.da-signature-2) { position:relative; }            /* content above the shards */
+.cs2-text { position:absolute; left:58%; top:60%; translate:-50% -50%;  /* the calm centre */
+  width:min(24rem,80%); text-align:center; }
+```
+- **Text goes in the calm centre only**, never over a shard. Check every line against the
+  lightest pixel behind it: 4.5:1 for normal text, 3:1 for large headlines.
+- **Logo:** the white logotype in a corner with little shard behind it (top-left on the
+  portrait artwork).
+- Shards may fade in on load (staggered opacity); don't rotate or spin them.
+- Gradient ids (`cs2p…`, `cs2l…`) must be unique on the page — rename them if you use
+  the same artwork twice.
+- Don't combine it with a Core Signature 1 on the same surface, and keep the shards to
+  cyan and light blue on brand blue.
+- The shard geometry is redrawn from the guideline images. If the brand team can supply
+  the original vector artwork, use that instead.
+
 ## Section dividers
 
 Slanted edge between a blue band and white, echoing the diagonal language (don't combine
@@ -175,10 +271,11 @@ round numbers, and give each chart an `aria-label` that states what it shows.
 
 ## Do / Don't
 
-**Do** keep the motif flat and at its fixed angles; lead visuals with blue; use cyan as the spark;
+**Do** keep the Core Signature flat and at its fixed angles; lead visuals with blue; use cyan as the spark;
 keep decoration subtle and behind content.
 
-**Don't** add gradients/shadows/3D to the motif or logo; don't stretch, rotate, or flip
+**Don't** add gradients/shadows/3D to Core Signature 1 or the logo (Core
+Signature 2 is the only graphic with gradients); don't stretch, rotate, or flip
 the motif, or run text or the logo across its cyan / light-blue fields; don't use the advertising accent
 colors on corporate dashboards; don't build busy rainbow charts; don't let watermarks
 reduce text contrast below WCAG AA.

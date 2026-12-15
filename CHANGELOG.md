@@ -2,6 +2,34 @@
 
 All notable changes to the Double A Brand Guidelines skill. Newest first.
 
+## 2.2 — 2026-12-15
+
+A sign-in example and Core Signature 2. Nothing from 2.1 breaks.
+
+### Added
+
+- **Core Signature 2** (`references/graphics.md`, `references/design-language.md`): the
+  guideline's second signature graphic — translucent shards in a pinwheel around a calm
+  centre, each glowing cyan at one corner — as portrait and landscape inline SVGs for
+  full-bleed blue surfaces, with where to put text.
+- **`assets/example-login.html`:** a minimal sign-in page. The brand panel uses Core
+  Signature 2 with the white logo, and the app name, one line and a tagline in its calm
+  centre; the form is a white card with username, password and one button, with inline
+  validation, a show/hide password button, a loading state and an error alert. On
+  mobile only the card remains, with the blue logo.
+- **Form patterns** in `references/components.md`: fields with a leading icon, a
+  trailing icon button, inline errors, checkboxes, and rules for validation, loading
+  and autocomplete.
+
+### Changed
+
+- **Inline form errors** keep the message in ink with a red icon; `--color-error` text
+  is below 4.5:1 at small sizes.
+- **Auth layout** (`references/layouts.md`) follows the new example: Core Signature 2
+  brand panel, form in a card, as little text as possible.
+- **Core Signature 1** is now named that way throughout, and the no-gradients rule names
+  it and the logo; Core Signature 2 is the one graphic that uses gradients.
+
 ## 2.1 — 2026-12-15
 
 A richer dashboard reference. Nothing from 2.0 breaks.

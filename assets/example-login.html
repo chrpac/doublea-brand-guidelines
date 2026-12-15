@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Double A (Example Login Page)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Sections, in order: SHELL · BRAND PANEL · CARD · FIELDS · BUTTONS · ALERT · MOTION.
+     Markup below follows the same order. */
+  *{box-sizing:border-box;}
+  :focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}
+  .icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ── SHELL: brand panel | form; below 860px only the card remains ── */
+  .auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+
+  /* ── BRAND PANEL: Core Signature 2 (references/graphics.md), white logo, name, one line ── */
+  .auth-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:var(--space-12);
+    background:var(--da-blue);color:var(--color-text-on-dark);}
+  .da-signature-2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .auth-brand > :not(.da-signature-2){position:relative;}  /* content above the shards */
+  /* text sits in the calm centre of the pinwheel: about 58% across, 60% down for the portrait artwork */
+  .brand-body{position:absolute !important;left:58%;top:60%;translate:-50% -50%;width:min(24rem,80%);text-align:center;}
+  .brand-body h1{margin:0 0 var(--space-3);font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-bold);line-height:var(--leading-tight);}
+  .brand-body p{margin:0;color:rgba(255,255,255,.9);}
+  .brand-body .tagline{margin:var(--space-6) 0 0;font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:.2em;text-transform:uppercase;color:var(--color-text-on-dark);}
+  @media(max-width:860px){.auth{grid-template-columns:1fr;} .auth-brand{display:none;}}
+
+  /* ── CARD: the form sits in a white card on cloud ── */
+  .auth-form{display:grid;place-items:center;padding:var(--space-12) var(--space-6);background:var(--color-bg-subtle);}
+  .card{width:min(400px,100%);padding:var(--space-8);background:var(--color-bg);border:1px solid var(--color-border);
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+  .card-head{margin-bottom:var(--space-6);text-align:center;}
+  .card-head img{display:none;margin:0 auto var(--space-6);}
+  @media(max-width:860px){.card-head img{display:block;}}
+  .card-head h2{margin:0 0 var(--space-1);font-size:var(--text-xl);line-height:var(--leading-tight);color:var(--color-text);}
+  .card-head p{margin:0;font-size:var(--text-sm);color:var(--color-text-muted);}
+  form{display:grid;gap:var(--space-4);}
+
+  /* ── FIELDS: label, input, password reveal, inline error ── */
+  .field{display:grid;gap:var(--space-2);}
+  .field label{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text);}
+  .control{position:relative;}
+  .input{width:100%;padding:.7rem 1rem;font:var(--text-base) var(--font-sans);color:var(--color-text);background:var(--color-bg);
+    border:1px solid var(--color-border);border-radius:var(--radius-md);
+    transition:border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}
+  .input:hover{border-color:var(--da-blue-30);}
+  .input:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--da-blue-soft);}
+  .input[aria-invalid="true"]{border-color:var(--color-error);}
+  .input[aria-invalid="true"]:focus{box-shadow:0 0 0 3px var(--color-error-soft);}
+  .control .icon-btn{position:absolute;right:.3rem;top:50%;translate:0 -50%;}
+  .control:has(.icon-btn) .input{padding-right:3rem;}
+  .error{display:none;align-items:center;gap:.35rem;margin:0;font-size:var(--text-sm);color:var(--color-text);}
+  .error .icon{width:1rem;height:1rem;color:var(--color-error);}
+  .field:has([aria-invalid="true"]) .error{display:flex;}
+
+  /* ── BUTTONS ── */
+  .icon-btn{display:grid;place-items:center;width:2.25rem;height:2.25rem;border:0;border-radius:var(--radius-md);background:transparent;
+    color:var(--color-text-muted);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+  .icon-btn:hover{background:var(--da-blue-soft);color:var(--color-primary);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:var(--space-2);padding:.8rem 1.5rem;
+    font:var(--weight-semibold) var(--text-base)/1 var(--font-sans);border:0;border-radius:var(--radius-md);cursor:pointer;
+    background:var(--color-primary);color:var(--color-on-primary);transition:background var(--duration-fast) var(--ease-out);}
+  .btn:hover{background:var(--color-primary-hover);}
+  .btn[aria-busy="true"]{pointer-events:none;opacity:.85;}
+  .spinner{display:none;width:1.1rem;height:1.1rem;border:2px solid rgba(255,255,255,.4);border-top-color:var(--color-on-primary);border-radius:50%;}
+  .btn[aria-busy="true"] .spinner{display:block;animation:spin .8s linear infinite;}
+
+  /* ── ALERT: form-level message (wrong credentials, locked account…) ── */
+  .alert{display:flex;align-items:flex-start;gap:.6rem;padding:var(--space-3);border-radius:var(--radius-md);font-size:var(--text-sm);
+    color:var(--color-text);background:var(--color-error-soft);}
+  .alert[hidden]{display:none;}
+  .alert .icon{color:var(--color-error);margin-top:.1rem;}
+
+  /* ── MOTION ── */
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}}
+  @keyframes fade{from{opacity:0;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes shake{20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+  .da-signature-2 polygon{animation:fade calc(var(--duration-slow) * 2) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 80ms);}
+  .reveal{animation:rise var(--duration-slow) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 60ms);}
+  .alert.is-new{animation:shake .4s var(--ease-out);}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE: same style as example-dashboard.html; use with <svg class="icon"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.6 3.4M6.5 7.2C4 8.9 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.6-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2M4 4l16 16"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+</svg>
+
+<div class="auth">
+  <!-- BRAND PANEL -->
+  <aside class="auth-brand">
+    <svg class="da-signature-2" viewBox="0 0 1117 1615" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cs2p" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--da-cyan);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--da-blue-light);stop-opacity:0"/></linearGradient>
+        <linearGradient id="cs2p-1" href="#cs2p" x1="240" y1="470" x2="560" y2="-40"/>
+        <linearGradient id="cs2p-2" href="#cs2p" x1="10" y1="640" x2="700" y2="330"/>
+        <linearGradient id="cs2p-3" href="#cs2p" x1="460" y1="270" x2="980" y2="200"/>
+        <linearGradient id="cs2p-4" href="#cs2p" x1="780" y1="160" x2="1117" y2="260"/>
+        <linearGradient id="cs2p-5" href="#cs2p" x1="10" y1="960" x2="320" y2="800"/>
+        <linearGradient id="cs2p-6" href="#cs2p" x1="90" y1="1210" x2="300" y2="1020"/>
+        <linearGradient id="cs2p-7" href="#cs2p" x1="240" y1="1420" x2="330" y2="1270"/>
+        <linearGradient id="cs2p-8" href="#cs2p" x1="470" y1="1510" x2="560" y2="1380"/>
+        <linearGradient id="cs2p-9" href="#cs2p" x1="740" y1="1460" x2="750" y2="1330"/>
+        <linearGradient id="cs2p-10" href="#cs2p" x1="1095" y1="1460" x2="930" y2="1400"/>
+        <linearGradient id="cs2p-11" href="#cs2p" x1="1100" y1="1100" x2="1040" y2="1180"/>
+      </defs>
+      <polygon fill="url(#cs2p-1)" opacity="0.75" points="210,0 222,508 838,592 920,280 760,0" style="--i:1"/>
+      <polygon fill="url(#cs2p-2)" opacity="0.8" points="0,338 640,230 780,652 28,773 0,705" style="--i:2"/>
+      <polygon fill="url(#cs2p-3)" points="432,260 540,0 900,0 1030,480 957,588" style="--i:3"/>
+      <polygon fill="url(#cs2p-4)" opacity="0.95" points="766,140 920,0 1117,0 1117,660 1105,660" style="--i:4"/>
+      <polygon fill="url(#cs2p-5)" opacity="0.8" points="0,770 300,790 345,838 13,972 0,960" style="--i:5"/>
+      <polygon fill="url(#cs2p-6)" opacity="0.9" points="0,1000 150,980 340,1040 107,1218 0,1162" style="--i:6"/>
+      <polygon fill="url(#cs2p-7)" opacity="0.7" points="143,1404 300,1427 395,1265 250,1265" style="--i:7"/>
+      <polygon fill="url(#cs2p-8)" opacity="0.6" points="418,1518 540,1497 572,1360 450,1420" style="--i:8"/>
+      <polygon fill="url(#cs2p-9)" opacity="0.5" points="697,1475 785,1427 775,1320 700,1340" style="--i:9"/>
+      <polygon fill="url(#cs2p-10)" opacity="0.95" points="925,1563 1098,1460 1005,1245 930,1265" style="--i:10"/>
+      <polygon fill="url(#cs2p-11)" opacity="0.5" points="1040,1170 1095,1082 1117,1095 1117,1220" style="--i:11"/>
+    </svg>
+    <img src="logo-white.webp" alt="Double A" width="138" height="20">
+    <div class="brand-body">
+      <h1 class="reveal">Production Portal</h1>
+      <p class="reveal" style="--i:1">Production, quality and reports for every mill.</p>
+      <p class="tagline reveal" style="--i:2">Better paper, better world</p>
+    </div>
+  </aside>
+
+  <!-- CARD -->
+  <main class="auth-form">
+    <div class="card reveal" style="--i:2">
+      <div class="card-head">
+        <img src="logo-primary.webp" alt="Double A" width="124" height="18">
+        <h2>Sign in</h2>
+        <p>Use your company account to continue</p>
+      </div>
+
+      <form id="login" novalidate>
+        <!-- ALERT -->
+        <div class="alert" id="form-alert" role="alert" hidden>
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <span>Wrong username or password. Try again.</span>
+        </div>
+
+        <!-- FIELDS -->
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" aria-describedby="username-error" required>
+          <p class="error" id="username-error"><svg class="icon"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" required>
+            <button class="icon-btn" type="button" data-reveal aria-label="Show password" aria-controls="password" title="Show password"><svg class="icon"><use href="#i-eye"/></svg></button>
+          </div>
+          <p class="error" id="password-error"><svg class="icon"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+
+        <!-- BUTTONS -->
+        <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Sign in</span></button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script>
+  const form = document.getElementById('login');
+  const alertBox = document.getElementById('form-alert');
+  const submit = form.querySelector('[type=submit]');
+  const messages = { username: 'Enter your username.', password: 'Enter your password.' };
+
+  // Show / hide the password: swaps the input type, the icon and the button's label.
+  const reveal = form.querySelector('[data-reveal]');
+  reveal.addEventListener('click', () => {
+    const input = document.getElementById('password'), show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    const label = show ? 'Hide password' : 'Show password';
+    reveal.setAttribute('aria-label', label); reveal.title = label;
+    reveal.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+  });
+
+  // Inline validation: the message sits under the field; the red border comes from aria-invalid.
+  function check(input) {
+    const msg = input.value.trim() ? '' : messages[input.name];
+    input.setAttribute('aria-invalid', !!msg);
+    document.querySelector(`#${input.id}-error span`).textContent = msg;
+    return !msg;
+  }
+  form.querySelectorAll('.input').forEach(input =>
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') check(input); }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    alertBox.hidden = true;
+    const inputs = [...form.querySelectorAll('.input')];
+    if (!inputs.map(check).every(Boolean)) { inputs.find(i => i.getAttribute('aria-invalid') === 'true').focus(); return; }
+
+    // Loading state. This example has no back end, so it always ends on the error alert
+    // to show that state; a real page would redirect on success.
+    submit.setAttribute('aria-busy', 'true');
+    submit.querySelector('.btn-label').textContent = 'Signing in…';
+    setTimeout(() => {
+      submit.removeAttribute('aria-busy');
+      submit.querySelector('.btn-label').textContent = 'Sign in';
+      alertBox.hidden = false;
+      alertBox.classList.remove('is-new'); void alertBox.offsetWidth; alertBox.classList.add('is-new');
+      document.getElementById('password').select();
+    }, 1200);
+  });
+</script>
+</body>
+</html>

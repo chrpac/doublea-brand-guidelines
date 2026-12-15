@@ -105,17 +105,42 @@ Single readable column. Generous line-height (Thai-friendly), blue headings, blu
 
 ## Auth (login) screen
 
-Split layout: a brand-blue panel with the motif on one side, the form on the other.
+Split layout: a brand panel with Core Signature 2 on the left, the sign-in form in
+a white card on cloud on the right. Keep it short — the page has one job.
+`assets/example-login.html` is the full reference.
+
+```html
+<div class="auth">
+  <aside class="auth-brand cs2-surface">
+    <svg class="da-signature-2">…</svg>                    <!-- graphics.md > Core Signature 2, portrait -->
+    <img src="assets/logo-white.webp" alt="Double A" width="138" height="20">
+    <div class="brand-body cs2-text">                       <!-- in the calm centre -->
+      <h1>Production Portal</h1><p>One line on what the app is for.</p>
+      <p class="tagline">Better paper, better world</p>
+    </div>
+  </aside>
+  <main class="auth-form">
+    <div class="card">
+      <div class="card-head"><img src="assets/logo-primary.webp" …><h2>Sign in</h2><p>Use your company account to continue</p></div>
+      <form><!-- username, password, Sign in --></form>
+    </div>
+  </main>
+</div>
+```
 ```css
 .auth { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
-.auth-brand { position:relative; overflow:hidden; background:var(--da-blue); color:#fff;
-  display:grid; place-content:center; padding:var(--space-24); }
-.auth-form { display:grid; place-content:center; padding:var(--space-24); }
-.auth-form .box { width:min(360px,90vw); display:grid; gap:var(--space-4); }
-@media (max-width:760px){ .auth{ grid-template-columns:1fr;} .auth-brand{ display:none;} }
+.auth-brand { padding:var(--space-12); }
+.tagline { font-size:var(--text-xs); font-weight:var(--weight-medium); letter-spacing:.2em; text-transform:uppercase; }
+.auth-form { display:grid; place-items:center; padding:var(--space-12) var(--space-6); background:var(--color-bg-subtle); }
+.card { width:min(400px,100%); padding:var(--space-8); }   /* plus the .card styles */
+.card-head { text-align:center; margin-bottom:var(--space-6); }
+.card-head img { display:none; }                           /* logo shows in the card only on mobile */
+@media (max-width:860px){ .auth{ grid-template-columns:1fr; } .auth-brand{ display:none; } .card-head img{ display:block; margin:0 auto var(--space-6); } }
 ```
-Top `.auth-brand` with a Core Signature **header strip** of fixed height (about
-`4.5rem`–`8rem`), like the guideline's blue content pages: `.da-signature
-.da-signature--reverse` with `--da-sig-right: var(--da-white)`, and the blue logo on the
-white end. The one-line tagline sits below in white on the solid blue. Don't stretch the
-motif over the full-height panel — it scales with height (`references/graphics.md`).
+- **Brand panel:** the white logo top-left; the app's name, one sentence and a small
+  tagline grouped in the artwork's calm centre. Nothing else.
+- **Card:** a heading, one line of instruction, the fields, one primary button. Add
+  "Forgot password", "Keep me signed in" or SSO only if the app actually supports them.
+- **Mobile:** the brand panel is hidden and the blue logo moves into the card.
+- Form behavior (inline errors, password reveal, loading button, form-level alert)
+  follows `references/components.md` → Form inputs.
