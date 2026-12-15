@@ -1,5 +1,7 @@
 # Double A — Brand Guidelines Skill
 
+**Version 2.0** · [Changelog](CHANGELOG.md)
+
 Claude Code/Cowork **skill** ที่รวม design system ทางการของ Double A (สี โลโก้ ตัวอักษร
 motif และ component) เพื่อให้ทุกคนในบริษัทออกแบบเว็บ/แอป/แดชบอร์ดให้ออกมาเป็นแนวเดียวกัน
 อ้างอิงจาก *Brand Visual Identity Design Guidelines 2023*.
@@ -11,6 +13,7 @@ A shared design-system skill so every team builds on-brand UI consistently.
 ```
 doublea-brand-guidelines/
 ├── SKILL.md                  # entry point: when to use + workflow
+├── CHANGELOG.md              # version history
 ├── references/               # loaded on demand
 │   ├── colors.md             # palette (HEX + Pantone/CMYK), ratios, contrast
 │   ├── typography.md         # Poppins (EN) + Prompt (TH)
@@ -21,7 +24,7 @@ doublea-brand-guidelines/
 │   └── graphics.md           # motif variants, data-viz palette, icons
 └── assets/
     ├── tokens.css            # canonical CSS variables (single source of truth)
-    ├── logo-primary.svg / logo-white.svg / logo-mark.svg
+    ├── logo-primary.webp / logo-white.webp
     ├── example-landing.html  # reference marketing page
     └── example-dashboard.html# reference dashboard (sidebar shell)
 ```
@@ -66,9 +69,16 @@ cd ~/.claude/skills/doublea-brand-guidelines && git pull
 
 ## TODO before wide rollout
 
-Replace the placeholder SVGs in `assets/` (`logo-primary.svg`, `logo-white.svg`,
-`logo-mark.svg`) with the **official vector logo files** — keep the same filenames.
-Search the repo for `TODO(brand-owner)`.
+`assets/logo-primary.webp` and `assets/logo-white.webp` are the real Double A logotype but
+small rasters (193×28 px). Replace them with the **official vector logo files**. Search
+the repo for `TODO(brand-owner)`.
+
+## Changelog
+
+ดูประวัติการเปลี่ยนแปลงของแต่ละเวอร์ชันได้ที่ [CHANGELOG.md](CHANGELOG.md)
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version, including the steps
+for upgrading from 1.x to 2.0.
 
 ## Maintainers
 

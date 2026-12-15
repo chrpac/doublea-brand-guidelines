@@ -106,7 +106,7 @@ Always keep a visible blue focus ring for accessibility.
 
 ```html
 <header class="navbar">
-  <a href="/" class="brand"><img src="assets/logo-primary.svg" alt="Double A" width="140" height="40"></a>
+  <a href="/" class="brand"><img src="assets/logo-primary.webp" alt="Double A" width="138" height="20"></a>
   <nav class="nav-links">
     <a href="#">Products</a><a href="#">Services</a><a href="#">News &amp; Blog</a>
     <a href="#">About Double A</a><a href="#">Contact</a>
@@ -124,7 +124,9 @@ Always keep a visible blue focus ring for accessibility.
 .nav-toggle { display:none; background:none; border:0; font-size:1.5rem; color:var(--color-primary); cursor:pointer; }
 @media (max-width:860px){ .nav-links{ display:none; } .nav-toggle{ display:block; } }
 ```
-Logo links home. Mark the active page with `aria-current="page"` (turns blue).
+Logo links home. Mark the active page with `aria-current="page"` (turns blue). To carry the
+Core Signature in the header, use the header-bar recipe in `references/graphics.md` — it
+gives the motif its own cell so it can't run under the logo.
 
 ## Sidebar (side navigation)
 
@@ -134,7 +136,7 @@ soft-blue fill + a blue left accent bar so it reads instantly. Pair with the app
 
 ```html
 <aside class="sidebar">
-  <a href="/" class="sidebar-brand"><img src="assets/logo-primary.svg" alt="Double A" width="120" height="32"></a>
+  <a href="/" class="sidebar-brand"><img src="assets/logo-primary.webp" alt="Double A" width="124" height="18"></a>
   <nav class="sidebar-nav">
     <span class="sidebar-section">Overview</span>
     <a href="#" class="sidebar-link is-active"><span class="ico">▦</span> Dashboard</a>
@@ -279,4 +281,4 @@ headers, keep the icons centered.
 .footer a { color:rgba(255,255,255,.8); text-decoration:none; }
 .footer a:hover { color:var(--da-white); }
 ```
-Use `assets/logo-white.svg` on the blue/dark footer.
+Use `assets/logo-white.webp` on the blue/dark footer.

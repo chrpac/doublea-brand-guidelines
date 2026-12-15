@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Double A — Example On-Brand Page</title>
-<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
@@ -12,18 +11,31 @@
   * { box-sizing: border-box; }
   .container { max-width: var(--container-max); margin: 0 auto; padding-inline: var(--container-pad); }
 
-  /* top-left Core Signature corner flourish */
-  .da-corner { position: relative; overflow: hidden; }
-  .da-corner::before {
-    content:""; position:absolute; top:0; left:0; width:170px; height:130px; pointer-events:none;
-    background:
-      linear-gradient(135deg, var(--da-cyan) 0 38%, transparent 38%),
-      linear-gradient(122deg, var(--da-blue) 0 60%, transparent 60%);
+  /* Core Signature 1 — a 70° line and a 30° line crossing at 60% of the height.
+     Cyan field on top, light blue below, brand blue on one side, open on the other.
+     --da-sig-x sets where the lines cross; the angles never change. */
+  .da-signature {
+    --da-sig-left: transparent;
+    --da-sig-right: var(--da-blue);
+    background-image: conic-gradient(from 340deg at var(--da-sig-x, 50%) 60%,
+      var(--da-cyan) 0 79.94deg, var(--da-sig-right) 80deg 179.94deg,
+      var(--da-blue-light) 180deg 259.94deg, var(--da-sig-left) 260deg 359.94deg, var(--da-cyan) 360deg);
   }
+  .da-signature--reverse { --da-sig-left: var(--da-blue); --da-sig-right: transparent; }
 
-  .navbar { display:flex; align-items:center; justify-content:space-between; gap:var(--space-8);
-            max-width:var(--container-max); margin:0 auto; padding:var(--space-4) var(--container-pad); position:relative; z-index:2; }
-  .nav-links { display:flex; gap:var(--space-6); flex-wrap:wrap; }
+  /* header bar: signature block on the left, then logo / links / CTA on white.
+     The motif has its own flex cell, so it can never run under the logo. */
+  .site-header { --header-h: 4.5rem;
+                 --edge: max(var(--container-pad), calc(50% - var(--container-max) / 2 + var(--container-pad)));
+                 display:flex; height:var(--header-h); background:var(--color-bg); border-bottom:1px solid var(--color-border); }
+  .site-header .da-signature { flex:0 0 max(clamp(7rem, 14vw, 11rem), calc(var(--edge) - var(--space-6)));
+                               --da-sig-x: calc(100% - 1.04 * var(--header-h)); }
+  .navbar { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:var(--space-8);
+            padding:0 var(--edge) 0 var(--space-6); }
+  .navbar .brand { display:flex; }
+  .nav-links { display:flex; gap:var(--space-6); }
+  @media (max-width:66rem) { .nav-links { display:none; } }
+  @media (max-width:30rem) { .navbar .btn { display:none; } }
   .nav-links a { color:var(--color-text); text-decoration:none; font-weight:var(--weight-medium); }
   .nav-links a:hover { color:var(--color-primary); }
 
@@ -46,7 +58,6 @@
   .hero h1 .accent { color:var(--color-primary); }
   .hero .lead { font-size:var(--text-lg); color:var(--color-text-muted); max-width:52ch; margin:0 auto var(--space-8); }
   .cta-row { display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap; }
-  .mark-badge { width:120px; height:120px; margin:0 auto var(--space-8); display:block; filter:drop-shadow(var(--shadow-md)); }
 
   .section { padding:var(--space-24) 0; }
   .section.alt { background:var(--color-bg-subtle); }
@@ -62,14 +73,15 @@
   .card h3 { margin:0 0 var(--space-2); font-size:var(--text-xl); }
   .card p { margin:0; color:var(--color-text-muted); }
 
-  /* blue feature band using the motif */
-  .band { position:relative; background:var(--da-blue); color:var(--color-text-on-dark);
-          padding:var(--space-24) var(--container-pad); text-align:center; overflow:hidden; }
-  .band svg.motif { position:absolute; inset:0; width:100%; height:100%; }
-  .band .inner { position:relative; z-index:1; }
-  .band h2 { color:#fff; font-size:var(--text-2xl); margin:0 0 var(--space-4); }
-  .band p { color:rgba(255,255,255,.9); max-width:48ch; margin:0 auto var(--space-8); }
-  .band .btn-primary { background:#fff; color:var(--da-blue); }
+  /* feature band: Core Signature banner, copy on the blue field.
+     Narrow screens push the crossing past the right edge so the copy stays on solid blue. */
+  .band { --da-sig-x: calc(100% + 4rem); background-color:var(--color-bg); color:var(--color-text-on-dark);
+          padding:var(--space-24) 0; }
+  @media (min-width:60rem) { .band { --da-sig-x: 68%; } }
+  .band .inner { max-width:30rem; }
+  .band h2 { color:var(--color-text-on-dark); font-size:var(--text-2xl); margin:0 0 var(--space-4); }
+  .band p { color:rgba(255,255,255,.9); margin:0 0 var(--space-8); }
+  .band .btn-primary { background:var(--da-white); color:var(--color-primary); }
   .band .btn-primary:hover { background:var(--da-blue-soft); }
 
   .footer { background:var(--da-ink); color:var(--color-text-on-dark); padding:var(--space-16) var(--container-pad); }
@@ -80,28 +92,26 @@
 </head>
 <body>
 
-<div class="da-corner">
-  <header>
-    <div class="navbar">
-      <a href="/" aria-label="Double A home"><img src="logo-primary.svg" alt="Double A" width="150" height="38"></a>
-      <nav class="nav-links">
-        <a href="#">Products</a><a href="#">Services</a><a href="#">News &amp; Blog</a><a href="#">About Double A</a><a href="#">Contact</a>
-      </nav>
-      <a href="#" class="btn btn-primary">Contact</a>
-    </div>
-  </header>
+<header class="site-header">
+  <span class="da-signature da-signature--reverse" aria-hidden="true"></span>
+  <div class="navbar">
+    <a href="/" class="brand" aria-label="Double A home"><img src="logo-primary.webp" alt="Double A" width="152" height="22"></a>
+    <nav class="nav-links">
+      <a href="#">Products</a><a href="#">Services</a><a href="#">News &amp; Blog</a><a href="#">About Double A</a><a href="#">Contact</a>
+    </nav>
+    <a href="#" class="btn btn-primary">Contact</a>
+  </div>
+</header>
 
-  <section class="hero">
-    <p class="overline">Active Attitude</p>
-    <img class="mark-badge" src="logo-mark.svg" alt="Double A">
-    <h1>Better <span class="accent">Paper</span>, Better <span class="accent">World</span></h1>
-    <p class="lead">An example page using the official Double A tokens: brand blue as a confident accent on clean white space, the cyan Core Signature corner, and Poppins / Prompt type.</p>
-    <div class="cta-row">
-      <a href="#" class="btn btn-primary">Explore products</a>
-      <a href="#" class="btn btn-secondary">Our story</a>
-    </div>
-  </section>
-</div>
+<section class="hero">
+  <p class="overline">Active Attitude</p>
+  <h1>Better <span class="accent">Paper</span>, Better <span class="accent">World</span></h1>
+  <p class="lead">An example page using the official Double A tokens: brand blue as a confident accent on clean white space, the Core Signature header bar, and Poppins / Prompt type.</p>
+  <div class="cta-row">
+    <a href="#" class="btn btn-primary">Explore products</a>
+    <a href="#" class="btn btn-secondary">Our story</a>
+  </div>
+</section>
 
 <section class="section alt">
   <div class="container">
@@ -115,22 +125,19 @@
   </div>
 </section>
 
-<section class="band">
-  <svg class="motif" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-    <polygon points="0,0 620,0 420,400 0,400" fill="#0046E0"/>
-    <polygon points="430,0 660,0 520,400 330,400" fill="#00E5F9" opacity="0.9"/>
-    <polygon points="300,400 520,400 410,400" fill="#467DFA"/>
-  </svg>
-  <div class="inner">
-    <h2>Better Paper, Better World</h2>
-    <p>Blue feature band with the Core Signature triangle motif and a white logo treatment — the brand's signature look for heroes and CTAs.</p>
-    <a href="#" class="btn btn-primary">Learn more</a>
+<section class="band da-signature da-signature--reverse">
+  <div class="container">
+    <div class="inner">
+      <h2>Better Paper, Better World</h2>
+      <p>A Core Signature banner: copy sits on the brand-blue field, the cyan and light-blue fields cut across at the guideline's fixed angles.</p>
+      <a href="#" class="btn btn-primary">Learn more</a>
+    </div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
-    <img src="logo-white.svg" alt="Double A" width="130" height="33">
+    <img src="logo-white.webp" alt="Double A" width="138" height="20">
     <nav style="display:flex; gap:var(--space-6); flex-wrap:wrap;">
       <a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Contact</a>
     </nav>

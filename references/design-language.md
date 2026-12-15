@@ -14,47 +14,50 @@ that makes a page recognizably Double A beyond just colors and fonts.
 Translate that to UI: clean, confident, lots of white space, crisp blue accents, quick
 and frictionless interactions, nothing fussy or heavy.
 
-## Core Signature 1 — the triangle / diagonal motif
+## Core Signature 1 — the crossing-lines motif
 
-The brand's signature graphic element is an **angular, diagonal composition** built
-from the three blues:
+The brand's signature graphic is **two straight lines that cross**, cutting a surface
+into four flat fields. It's what the eye reads as "Double A" instantly.
 
-- a large **brand-blue** (`#004DF4`) block,
-- a **cyan** (`#00E5F9`) triangle cutting across it,
-- a smaller **light-blue** (`#467DFA`) triangle.
+- A **steep line** at 70° from horizontal, running top-left → bottom-right.
+- A **shallow line** at 30° from horizontal, running bottom-left → top-right.
+- They cross at **60% of the surface's height**. Where they cross horizontally is free —
+  slide the crossing sideways to make room for content.
 
-It appears as banner headers, corner accents (e.g. top-left of a page or header bar),
-and section dividers. It's what the eye reads as "Double A" instantly. Use it:
+The four fields are always colored the same way:
 
-- as a **header/hero accent** (a diagonal blue shape with the cyan spark),
-- as a **corner flourish** (top-left triangle, as on the corporate website),
-- as a **band/divider** between sections.
+| Field | Color |
+|-------|-------|
+| Top (above the crossing) | Cyan — `--da-cyan` |
+| Bottom (below the crossing) | Light blue — `--da-blue-light` |
+| One side | Brand blue — `--da-blue`, the big block |
+| The other side | Open — white, or whatever the page background is |
 
-Keep it as flat color shapes with clean diagonal edges — no gradients, no noise.
+Two variants, both in the guideline: **blue on the right** (open white on the left) and
+**blue on the left** (open white on the right). Everything else stays identical.
 
-### Reusable CSS for the corner motif
+Because the angles are fixed, the motif **scales with the height** of the surface, not
+its width: a taller surface gets bigger triangles. Never stretch it to fit — move the
+crossing instead.
 
-```css
-/* Top-left diagonal "Core Signature" corner flourish */
-.da-corner { position: relative; overflow: hidden; }
-.da-corner::before {
-  content: ""; position: absolute; top: 0; left: 0;
-  width: 160px; height: 120px; pointer-events: none;
-  background:
-    linear-gradient(135deg, var(--da-cyan) 0 38%, transparent 38%),
-    linear-gradient(125deg, var(--da-blue) 0 60%, transparent 60%);
-}
-```
+Where the guideline uses it:
 
-### Header band with the motif (inline SVG, scales cleanly)
+- **Wide banners** — the crossing sits 30–70% across; copy goes on the blue block or on
+  the open side.
+- **Header bars** of content pages — a blue block at one end, the logotype at the other
+  (blue logo on the white end, white logo on the blue end).
 
-```html
-<svg class="da-band" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-  <polygon points="0,0 520,0 360,120 0,120" fill="var(--da-blue)"/>
-  <polygon points="360,0 560,0 460,120 300,120" fill="var(--da-cyan)"/>
-  <polygon points="300,120 460,120 360,120" fill="var(--da-blue-light)"/>
-</svg>
-```
+Rules:
+
+- Flat color only — no gradients, shadows, noise, or transparency on the fields.
+- Don't change the angles, rotate, or flip the motif; every guideline example uses this
+  one orientation.
+- Text and logos sit on the blue field or the open side, never across the cyan or
+  light-blue fields.
+- One Core Signature per surface.
+
+Ready-to-use CSS (`.da-signature`) and the header-bar and banner recipes are in
+`references/graphics.md`.
 
 ## Layout principles
 

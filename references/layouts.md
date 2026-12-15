@@ -29,13 +29,15 @@ Mobile-first: stack to one column, keep generous spacing, never let text touch e
 
 Order that fits the brand (clean, premium, blue accents):
 
-1. **Navbar** (logo left or per project, primary CTA right).
-2. **Hero** with the Core Signature corner flourish (`.da-corner`), a bold blue/ink
-   headline using the "Better X, Better Y" emphasis pattern, one primary CTA.
+1. **Header bar** — Core Signature block at the left end, then logo, links, primary CTA
+   right (the header-bar recipe in `references/graphics.md`).
+2. **Hero** on clean white: a bold blue/ink headline using the "Better X, Better Y"
+   emphasis pattern, one primary CTA.
 3. **Feature grid** (`.grid-3` of `.card`s) on white.
-4. **Stat band** or **blue feature band** with the motif (`references/graphics.md`).
+4. **Stat band** on solid blue.
 5. **Alternating `.section.alt`** content blocks (cloud background) for rhythm.
-6. **CTA band** (solid blue + white logo + white→blue button).
+6. **CTA band** — a Core Signature banner (`.band.da-signature`, `references/graphics.md`)
+   with the copy on the blue block and a white→blue button.
 7. **Footer** (blue/ink, white logo).
 
 `assets/example-landing.html` is the full reference implementation.
@@ -107,5 +109,8 @@ Split layout: a brand-blue panel with the motif on one side, the form on the oth
 .auth-form .box { width:min(360px,90vw); display:grid; gap:var(--space-4); }
 @media (max-width:760px){ .auth{ grid-template-columns:1fr;} .auth-brand{ display:none;} }
 ```
-Put a `.da-corner` flourish or the band motif (`references/graphics.md`) on `.auth-brand`,
-with the white logo and a one-line tagline.
+Top `.auth-brand` with a Core Signature **header strip** of fixed height (about
+`4.5rem`–`8rem`), like the guideline's blue content pages: `.da-signature
+.da-signature--reverse` with `--da-sig-right: var(--da-white)`, and the blue logo on the
+white end. The one-line tagline sits below in white on the solid blue. Don't stretch the
+motif over the full-height panel — it scales with height (`references/graphics.md`).
