@@ -1,6 +1,6 @@
 # Double A — Brand Guidelines Skill
 
-**Version 2.0** · [Changelog](CHANGELOG.md)
+**Version 2.1** · [Changelog](CHANGELOG.md)
 
 Claude Code/Cowork **skill** ที่รวม design system ทางการของ Double A (สี โลโก้ ตัวอักษร
 motif และ component) เพื่อให้ทุกคนในบริษัทออกแบบเว็บ/แอป/แดชบอร์ดให้ออกมาเป็นแนวเดียวกัน
@@ -26,7 +26,7 @@ doublea-brand-guidelines/
     ├── tokens.css            # canonical CSS variables (single source of truth)
     ├── logo-primary.webp / logo-white.webp
     ├── example-landing.html  # reference marketing page
-    └── example-dashboard.html# reference dashboard (sidebar shell)
+    └── example-dashboard.html# reference dashboard (sidebar shell, charts, table)
 ```
 
 ## Install (Claude Code)

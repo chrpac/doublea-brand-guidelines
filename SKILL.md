@@ -1,7 +1,7 @@
 ---
 name: doublea-brand-guidelines
 metadata:
-  version: "2.0"
+  version: "2.1"
 description: Official Double A (Advance Agro) brand design system for building on-brand websites, web apps, landing pages, dashboards, and UI components. Based on the Double A Brand Visual Identity Design Guidelines 2023. Use this skill whenever you are designing or coding ANY user-facing web interface, page, or component for Double A — even when the request just says "build a website / landing page / dashboard / form / UI" without naming the brand explicitly. It supplies the approved blue color palette, logos, typography (Poppins / Prompt), the Core Signature graphic motif, and component patterns so everything everyone in the company ships looks consistent. Trigger it for new builds, redesigns, restyling existing pages, or any time someone asks "make this look like Double A / make this on-brand / apply our branding."
 ---
 
@@ -31,7 +31,7 @@ and apply them.
 Follow these every time you build or restyle a Double A web interface:
 
 1. **Load the design tokens.** Copy `assets/tokens.css` into the project (or inline the
-   `:root` variables). Every color, font, radius, and shadow comes from these — never
+   `:root` variables). Every color, font, radius, shadow, and motion timing comes from these — never
    hardcode a hex not defined here. This is what keeps every page consistent.
 2. **Place the logo correctly.** Use `assets/logo-primary.webp` (blue, light bg),
    or `assets/logo-white.webp` (white, blue/dark bg). Read `references/logos.md` for
@@ -43,7 +43,10 @@ Follow these every time you build or restyle a Double A web interface:
    for the Core Signature motif and the light/blue surface modes; the ready-to-use
    `.da-signature` CSS and its header-bar / banner recipes are in `references/graphics.md`.
    Never redraw the motif freehand — its angles are fixed.
-5. **Build components from the patterns** in `references/components.md`.
+5. **Build components from the patterns** in `references/components.md`. For a single
+   component, read just its section there. Open `assets/example-dashboard.html` when you
+   are building a whole dashboard, or want a working chart, table or sidebar to copy —
+   it is split by `── SECTION ──` comments, so read only the part you need.
 6. **Sanity-check against the rules below** before finishing.
 
 User content/layout/product requirements always win on *what* the page says; this skill
@@ -58,9 +61,10 @@ Loaded on demand so this file stays short:
 - `references/typography.md` — Poppins + Prompt, type scale, weights, Thai handling.
 - `references/logos.md` — logo variants, clear space, sizing, the 9 improper-use rules.
 - `references/design-language.md` — the Core Signature motif, brand personality, layout modes.
-- `references/components.md` — buttons, badges, cards, stat/KPI cards, inputs, navbar,
-  **sidebar**, dropdown, tabs, breadcrumbs, pagination, tables, alerts, toasts, modal,
-  accordion, footer.
+- `references/components.md` — icons & icon buttons, buttons, badges, cards, stat/KPI
+  cards, inputs, navbar, **sidebar** (with icon rail), dropdown, tabs, segmented control &
+  filter chips, breadcrumbs, pagination, tables, progress meters, timeline, alerts, toasts,
+  modal, accordion, footer, **motion**.
 - `references/layouts.md` — full-page skeletons: marketing/landing page, **dashboard app
   shell (sidebar + topbar)**, content/article page, auth/login screen, responsive rules.
 - `references/graphics.md` — visual graphics: Core Signature motif variants, section
@@ -73,8 +77,10 @@ Loaded on demand so this file stays short:
 - `assets/example-landing.html` — a complete, correct reference page (blue theme,
   Core Signature header bar and banner, "Better Paper, Better World" hero). Match its
   structure/spacing.
-- `assets/example-dashboard.html` — a dashboard reference (sidebar app shell, topbar,
-  KPI/stat cards, brand-blue mini chart, table). Use it as the model for internal tools.
+- `assets/example-dashboard.html` — a dashboard reference: collapsible sidebar, topbar
+  with icon buttons, KPI cards with sparklines, line/area chart, donut, bars, progress
+  meters, activity timeline, sortable table, and load/hover motion. Use it as the model
+  for internal tools.
 
 ## Core brand rules (the short version)
 

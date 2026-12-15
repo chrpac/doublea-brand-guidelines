@@ -2,6 +2,38 @@
 
 All notable changes to the Double A Brand Guidelines skill. Newest first.
 
+## 2.1 — 2026-12-15
+
+A richer dashboard reference. Nothing from 2.0 breaks.
+
+### Added
+
+- **`assets/example-dashboard.html` rebuilt** with more element types: KPI cards with
+  icons, trend pills and sparklines; a line/area chart with a target line and metric
+  tabs; a donut; a bar chart; progress meters; an activity timeline; a table with filter
+  chips, sortable headers, status badges, row actions and a pager; a notice banner; and
+  a page header with a segmented control and filter chip.
+- **Icons instead of text symbols.** A 30-icon inline SVG sprite, the `.icon` class and
+  the `.icon-btn` pattern replace the Unicode glyphs in the sidebar and topbar.
+- **Collapsible sidebar** that narrows to a 72px icon rail.
+- **Motion.** New tokens `--duration-fast`, `--duration-base`, `--duration-slow` and
+  `--ease-out`; hover transitions, staggered entrance, and charts that draw in. All of
+  it switches off under `prefers-reduced-motion`.
+- **Status fill tokens** `--color-success-soft`, `--color-warning-soft`,
+  `--color-error-soft` and `--color-info-soft`, documented in `references/colors.md`.
+- **New component docs** (`references/components.md`): icons & icon buttons, segmented
+  control & filter chips, progress meters, timeline, motion.
+
+### Changed
+
+- **Status badges and trend pills** keep their label in ink; the fill and icon carry the
+  color. The feedback colors don't reach 4.5:1 as small text.
+- **Component snippets** use the motion and status-fill tokens instead of literal
+  timings and hex values.
+- **Dashboard layout guidance** (`references/layouts.md`) follows the new example, and
+  says to keep the Core Signature motif out of the app shell.
+- `SKILL.md` says when to read a component section and when to open the dashboard example.
+
 ## 2.0 — 2026-12-15
 
 Logos and the Core Signature motif now follow the official guideline artwork. This is a

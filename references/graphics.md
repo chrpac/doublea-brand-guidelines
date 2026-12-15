@@ -143,7 +143,15 @@ const semantic = { positive:'#1E9E5A', negative:'#E23B3B', neutral:'#5B6472' };
 ```
 Chart rules: gridlines in `--da-line`; axis labels in `--da-slate`; one highlighted
 series in brand blue with the rest muted; tooltips on `--da-ink` with white text. Avoid
-rainbow palettes — lead with blue, stay restrained.
+rainbow palettes — lead with blue, stay restrained. On corporate dashboards (Brand C.I.)
+stay on the blues: `--da-blue`, `--da-blue-light`, `--da-cyan`, then tints such as
+`--da-blue-30` — don't reach for the accent hues.
+
+**Chart building blocks.** `assets/example-dashboard.html` has token-driven, dependency-free
+versions to copy or to restyle a chart library after: a line/area chart with a dashed
+target line, a donut with a center total, a bar chart with one highlighted bar, KPI
+sparklines, and progress meters. Label values directly or in a legend, put gridlines on
+round numbers, and give each chart an `aria-label` that states what it shows.
 
 ## Iconography
 
@@ -152,6 +160,9 @@ rainbow palettes — lead with blue, stay restrained.
 - Default icon color `--color-text-muted`; active/brand icons `--color-primary`.
 - Don't mix filled and outline icon sets in the same UI.
 - Keep a consistent box (e.g. 20px or 24px) and optical alignment with text.
+- Ship icons as an inline SVG sprite and reference them with `<use>`; the `.icon` class and
+  the icon-button pattern are in `references/components.md` → Icons & icon buttons.
+- Don't use Unicode symbols or emoji (▦ ⚙ ▲) as icons.
 
 ## Imagery & photo treatment
 

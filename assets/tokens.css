@@ -1,7 +1,7 @@
 /* ============================================================
    Double A — Brand Design Tokens
    Source: Double A Brand Visual Identity Design Guidelines 2023 (official).
-   Single source of truth for color, type, spacing, radius, shadow.
+   Single source of truth for color, type, spacing, radius, shadow, motion.
    Use these variables everywhere — never hardcode a value not defined here.
    ============================================================ */
 
@@ -60,6 +60,11 @@
   --color-warning:         #E08600;
   --color-error:           #E23B3B;
   --color-info:            var(--da-blue);
+  /* Soft fills behind feedback text/icons (badges, alerts, status chips). */
+  --color-success-soft:    #E6F4EC;
+  --color-warning-soft:    #FCF1E0;
+  --color-error-soft:      #FBEAEA;
+  --color-info-soft:       var(--da-blue-soft);
 
   /* ---------- TYPOGRAPHY ----------
      Official brand typefaces: Poppins (English) + Prompt (Thai). Both are free on
@@ -91,6 +96,12 @@
   --shadow-sm: 0 1px 2px rgba(0,77,244,0.06);
   --shadow-md: 0 6px 20px rgba(0,77,244,0.10);
   --shadow-lg: 0 14px 36px rgba(0,77,244,0.16);
+
+  /* ---------- MOTION (quick and frictionless — the "Active" personality) ---------- */
+  --duration-fast: 150ms;   /* hover, focus, color changes */
+  --duration-base: 200ms;   /* cards lifting, panels and sidebars resizing */
+  --duration-slow: 600ms;   /* entrance reveals, charts drawing in */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* ---------- LAYOUT ---------- */
   --container-max: 1200px;

@@ -44,24 +44,27 @@ Order that fits the brand (clean, premium, blue accents):
 
 ## Dashboard / app shell (sidebar + topbar)
 
-The standard internal-tool layout: fixed sidebar, sticky topbar, scrolling content.
+The standard internal-tool layout: sticky sidebar that collapses to an icon rail, sticky
+topbar, scrolling content. `assets/example-dashboard.html` is the full reference.
 
 ```html
-<div class="app">
-  <aside class="sidebar"><!-- see components.md > Sidebar --></aside>
+<div class="app">                      <!-- add .is-collapsed for the icon rail -->
+  <aside class="sidebar" id="sidebar"><!-- see components.md > Sidebar --></aside>
   <div class="app-main">
     <header class="topbar">
-      <div class="crumbs"><a href="#">Home</a><span class="sep">/</span><span aria-current="page">Dashboard</span></div>
-      <div class="topbar-right">
-        <input class="input search" placeholder="Search…">
-        <button class="btn btn-secondary btn-sm">+ New</button>
-        <div class="avatar">CA</div>
-      </div>
+      <button class="icon-btn" data-toggle-sidebar aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"><svg class="icon"><use href="#i-panel"/></svg></button>
+      <nav class="crumbs" aria-label="Breadcrumb">…</nav>
+      <label class="search">…</label>
+      <button class="icon-btn" aria-label="Notifications">…</button>
+      <button class="btn btn-primary">…New report</button>
     </header>
     <main class="content">
-      <h1 class="page-title">Production Overview</h1>
-      <div class="grid grid-4"><!-- .stat cards --></div>
-      <div class="grid grid-2" style="margin-top:var(--space-6)"><!-- .card charts/tables --></div>
+      <div class="page-head"><!-- title + segmented control, filter chip, export --></div>
+      <div class="alert alert-info"><!-- optional notice --></div>
+      <div class="grid cols-4"><!-- .stat KPI cards --></div>
+      <div class="grid cols-2-1"><!-- main chart + donut --></div>
+      <div class="grid cols-3"><!-- bars · meters · timeline --></div>
+      <section class="card"><!-- table with chips, sortable headers, pager --></section>
     </main>
   </div>
 </div>
@@ -69,22 +72,24 @@ The standard internal-tool layout: fixed sidebar, sticky topbar, scrolling conte
 ```css
 .app { display:flex; min-height:100vh; background:var(--color-bg-subtle); }
 .app-main { flex:1; min-width:0; display:flex; flex-direction:column; }
-.topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
-  gap:var(--space-4); padding:var(--space-3) var(--space-6); background:var(--color-bg);
-  border-bottom:1px solid var(--color-border); }
-.topbar-right { display:flex; align-items:center; gap:var(--space-3); }
-.input.search { padding:.5rem .9rem; min-width:220px; }
+.topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:var(--space-3);
+  padding:var(--space-3) var(--space-6); background:var(--color-bg); border-bottom:1px solid var(--color-border); }
+.crumbs { margin-right:auto; }
 .content { padding:var(--space-8) var(--space-6); }
-.page-title { margin:0 0 var(--space-6); font-size:var(--text-2xl); color:var(--color-text); }
-@media (max-width:860px){
-  .sidebar { position:fixed; left:0; top:0; bottom:0; transform:translateX(-100%); transition:transform .2s; z-index:60; }
-  .sidebar.open { transform:none; }
-  .input.search { display:none; }
-}
+.page-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--space-4); margin-bottom:var(--space-6); }
+.page-title { margin:0; font-size:var(--text-2xl); line-height:var(--leading-tight); color:var(--color-text); }
+.grid { display:grid; gap:var(--space-6); margin-bottom:var(--space-6); }
+.cols-4 { grid-template-columns:repeat(4,1fr); } .cols-3 { grid-template-columns:repeat(3,1fr); } .cols-2-1 { grid-template-columns:2fr 1fr; }
+@media (max-width:1100px){ .cols-4{ grid-template-columns:repeat(2,1fr);} .cols-2-1{ grid-template-columns:1fr;} }
+@media (max-width:900px){ .cols-3{ grid-template-columns:1fr;} }
+@media (max-width:560px){ .cols-4{ grid-template-columns:1fr;} }
 ```
 Content area sits on cloud (`--color-bg-subtle`); cards/topbar are white — that contrast
-defines the panels. Use the **light** sidebar by default; the **dark (brand-blue)**
-sidebar variant when you want a stronger brand presence.
+defines the panels. Order the content from summary to detail: KPIs, then charts, then
+the table. Start with the sidebar collapsed on screens narrower than about 1000px. Use
+the **light** sidebar by default; the **dark (brand-blue)** sidebar variant when you
+want a stronger brand presence. Don't put the Core Signature motif inside the app shell —
+a working tool stays clean.
 
 ## Content / article page
 

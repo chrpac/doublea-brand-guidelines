@@ -54,6 +54,22 @@ Default any website to **Brand C.I.** unless the page is explicitly a campaign.
 | `--da-cloud` | `#F4F7FC` | Alternating section backgrounds (cool, blue-tinted) |
 | `--da-white` | `#FFFFFF` | Default background, text on blue/dark |
 
+## Feedback / status colors
+
+Not brand colors — functional colors for success, warning and error states. Each has a
+soft fill for badges, alerts and status icons.
+
+| Meaning | Token | HEX | Soft fill token | HEX |
+|---------|-------|-----|-----------------|-----|
+| Success | `--color-success` | `#1E9E5A` | `--color-success-soft` | `#E6F4EC` |
+| Warning | `--color-warning` | `#E08600` | `--color-warning-soft` | `#FCF1E0` |
+| Error | `--color-error` | `#E23B3B` | `--color-error-soft` | `#FBEAEA` |
+| Info | `--color-info` (brand blue) | `#004DF4` | `--color-info-soft` | `#E5EDFE` |
+
+The success, warning and error colors don't reach 4.5:1 as small text on white or on
+their soft fills. Use them for **icons, fills and bars**, keep the label in ink, and
+always pair the color with an icon or word.
+
 ## Usage ratio (keep it clean)
 
 Double A is premium and minimal. Aim for roughly **60% white / 30% neutral & soft
