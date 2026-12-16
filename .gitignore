@@ -1,5 +1,6 @@
 # Packaged skill artifact (build it from source when needed)
 *.skill
+doublea-brand-guidelines.zip
 
 # Skill-creator eval/test output
 *-workspace/

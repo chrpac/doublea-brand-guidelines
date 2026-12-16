@@ -2,6 +2,18 @@
 
 All notable changes to the Double A Brand Guidelines skill. Newest first.
 
+## 2.3 — 2026-12-16
+
+Install instructions for more agents. The skill's design guidance is unchanged from 2.2.
+
+### Changed
+
+- **README:** install instructions now cover Codex, Antigravity, Gemini CLI and ChatGPT
+  as well as Claude Code, with a machine-wide install that serves every agent on the
+  computer, on macOS, Linux and Windows.
+- **README is English only**; the Thai text was removed.
+- `SKILL.md` no longer names a specific AI assistant.
+
 ## 2.2 — 2026-12-15
 
 A sign-in example and Core Signature 2. Nothing from 2.1 breaks.

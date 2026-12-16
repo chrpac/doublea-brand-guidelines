@@ -1,7 +1,7 @@
 ---
 name: doublea-brand-guidelines
 metadata:
-  version: "2.2"
+  version: "2.3"
 description: Official Double A (Advance Agro) brand design system for building on-brand websites, web apps, landing pages, dashboards, and UI components. Based on the Double A Brand Visual Identity Design Guidelines 2023. Use this skill whenever you are designing or coding ANY user-facing web interface, page, or component for Double A — even when the request just says "build a website / landing page / dashboard / form / UI" without naming the brand explicitly. It supplies the approved blue color palette, logos, typography (Poppins / Prompt), the Core Signature graphic motif, and component patterns so everything everyone in the company ships looks consistent. Trigger it for new builds, redesigns, restyling existing pages, or any time someone asks "make this look like Double A / make this on-brand / apply our branding."
 ---
 
@@ -9,8 +9,8 @@ description: Official Double A (Advance Agro) brand design system for building o
 
 Single source of truth for how Double A web interfaces should look, derived from the
 official **Brand Visual Identity Design Guidelines 2023**. Goal: anyone in the company
-can ask Claude to build a page and the result is consistent with everyone else's — same
-blues, same logo usage, same typography, same component feel.
+can ask their AI coding agent to build a page and the result is consistent with everyone
+else's — same blues, same logo usage, same typography, same component feel.
 
 When you build any web UI, you do not invent colors or fonts. You read the tokens here
 and apply them.
